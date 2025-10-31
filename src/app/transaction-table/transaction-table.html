@@ -1,0 +1,82 @@
+<div class="flex justify-center"><h2 class="text-xl font-semibold mb-4">Billing Table</h2></div>
+<div class="filter-row flex gap-4 mb-4 items-center justify-center">
+  <!-- Status Filter -->
+  <select [(ngModel)]="selectedStatus" (change)="onFilterChange()" class="border px-2 py-1 rounded">
+    <option value="">All Statuses</option>
+    <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+  </select>
+
+  <!-- Category Filter -->
+  <select
+    [(ngModel)]="selectedCategory"
+    (change)="onFilterChange()"
+    class="border px-2 py-1 rounded"
+  >
+    <option value="">All Categories</option>
+    <option *ngFor="let category of categoryOptions" [value]="category">{{ category }}</option>
+  </select>
+
+  <input
+    [formControl]="searchControl"
+    type="text"
+    placeholder="Search descriptions..."
+    class="border px-3 py-2 rounded w-xl mb-3 mt-4"
+  />
+</div>
+<!-- Spinner -->
+@if(loading){
+<div class="flex justify-center items-center py-8">
+  <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+</div>
+} @if(!loading && transactions.length){
+<table class="min-w-full table-auto border border-gray-300">
+  <thead class="bg-gray-100">
+    <tr>
+      <th
+        class="px-4 py-2 cursor-pointer select-none text-gray-700 hover:text-blue-500 transition-colors duration-200"
+      >
+        <div class="flex items-center gap-1" (click)="sortByDate()">
+          Date
+          <svg
+            class="w-4 h-4 transition-transform duration-300 ease-in-out"
+            [ngClass]="{
+              'rotate-180': sortDirection === 'desc',
+              'rotate-0': sortDirection === 'asc'
+            }"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </div>
+      </th>
+      <th class="px-4 py-2">Amount</th>
+      <th class="px-4 py-2">Status</th>
+      <th class="px-4 py-2">Category</th>
+      <th class="px-4 py-2">Description</th>
+      <th class="px-4 py-2">Payment Method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let tx of transactions"
+      (click)="viewTransaction(tx.id)"
+      class="border-t cursor-pointer hover:bg-gray-100"
+    >
+      <td class="px-4 py-2">{{ tx.date }}</td>
+      <td class="px-4 py-2">{{ tx.amount | currency }}</td>
+      <td class="px-4 py-2">{{ tx.status }}</td>
+      <td class="px-4 py-2">{{ tx.category }}</td>
+      <td class="px-4 py-2">{{ tx.description }}</td>
+      <td class="px-4 py-2">{{ tx.paymentMethod }}</td>
+    </tr>
+  </tbody>
+</table>
+}
+
+<!-- Empty State -->
+@if(!loading && !transactions.length){
+<p class="text-center py-4 text-gray-500">No transactions found.</p>
+}

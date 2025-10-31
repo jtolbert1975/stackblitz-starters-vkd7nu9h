@@ -1,0 +1,24 @@
+@if(transaction){
+  <div class="p-6 max-w-xl mx-auto bg-white rounded shadow">
+    <h2 class="text-xl font-semibold mb-4">Transaction Details</h2>
+    <p><strong>Date:</strong> {{ transaction.date }}</p>
+    <p><strong>Amount:</strong> {{ transaction.amount | currency }}</p>
+    <p><strong>Status:</strong> {{ transaction.status }}</p>
+    <p><strong>Category:</strong> {{ transaction.category }}</p>
+    <p><strong>Description:</strong> {{ transaction.description }}</p>
+    <p><strong>Payment Method:</strong> {{ transaction.paymentMethod }}</p>
+  </div>
+  }
+  
+  <button class="flex items-center gap-2 text-blue-600 hover:underline" (click)="goBack()">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to Billing History
+  </button>
+  @if(loading){
+  <div class="flex justify-center items-center py-8">
+    <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+  </div>
+  }
+  
